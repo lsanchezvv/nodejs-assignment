@@ -11,7 +11,13 @@ app.listen(port, () => {
 });
 app.use(express.json());
 
-//  Initialize database //
+/**
+ * We should use a different strategy for initializing the database.
+ * Sync option should only be used for development.
+ * We should also not be seeding the database when initializing the application.
+ * These operations should be part of a different script and also part of the build & deployment process.
+ * Ignoring this for the scope of this task.
+*/  
 sequelizeConnection.sync({ force: true }).then(async () => {
   console.log("DB running");
 
