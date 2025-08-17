@@ -10,7 +10,7 @@ export default {
       include: [{ model: Price, as: "prices" }],
     });
   },
-  async updatePackagePrice(pack: Package, newPriceCents: number, municipality?: string) {
+  async updatePackagePrice(pack: Package, newPriceCents: number, municipality?: string, effectiveDate?: Date) {
     try {
       const newPackagePrice = await sequelizeConnection.transaction(async (t) => {
         const packagePrice = await Price.create(
@@ -18,6 +18,7 @@ export default {
             packageId: pack.id,
             priceCents: newPriceCents,
             municipality: municipality ?? null,
+            effectiveDate: effectiveDate ?? new Date(),
           },
           { transaction: t }
         );
