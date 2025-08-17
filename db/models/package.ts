@@ -7,7 +7,7 @@ import {
   Model,
   type NonAttribute,
 } from "sequelize";
-import { sequelizeConnection } from "../db/config";
+import { sequelizeConnection } from "../config";
 import { Price } from "./price";
 
 class Package extends Model<
