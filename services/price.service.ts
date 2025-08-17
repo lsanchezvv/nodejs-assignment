@@ -1,6 +1,6 @@
 import { Op } from 'sequelize'
-import { Package } from '../models/package'
-import { Price } from '../models/price'
+import { Package } from '../db/models/package'
+import { Price } from '../db/models/price'
 
 export default {
   async getPriceHistory(packageName: string, year: number, municipality?: string) {
