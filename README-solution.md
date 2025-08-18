@@ -48,14 +48,14 @@ body: { name: string }
 ### Packages:
 - Create a new package:
 ```
-curl -X POST "http://localhost:3000/api/packages/" \                   
+curl -X POST "http://localhost:3000/api/packages/" \
   -H "Content-Type: application/json" \
   -d '{"name": "Standard" }'
 ```
 
 - Get all available packages
 ```
-curl -X GET "http://localhost:3000/api/packages"  
+curl -X GET "http://localhost:3000/api/packages"
 ```
 
 ### Prices:
@@ -76,7 +76,7 @@ curl -X GET "http://localhost:3000/api/prices/1/2025"
 
 - Create or update package price
 ```
-curl -X POST "http://localhost:3000/api/prices" \                      
+curl -X POST "http://localhost:3000/api/prices" \
   -H "Content-Type: application/json" \
   -d '{"priceCents": 135002, "municipality": null, "packageId": 1}'
 ```
