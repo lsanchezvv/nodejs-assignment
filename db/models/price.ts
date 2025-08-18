@@ -1,41 +1,50 @@
-import {type CreationOptional, DataTypes, type ForeignKey, type InferAttributes, type InferCreationAttributes, Model} from 'sequelize';
-import {sequelizeConnection} from '../config';
-import {type Package} from './package';
+import {
+  type CreationOptional,
+  DataTypes,
+  type ForeignKey,
+  type InferAttributes,
+  type InferCreationAttributes,
+  Model,
+} from "sequelize";
+import { sequelizeConnection } from "../config";
+import { type Package } from "./package";
 
-class Price extends Model<InferAttributes<Price>, InferCreationAttributes<Price>> {
-	declare id: CreationOptional<number>;
-	declare priceCents: number;
-	declare packageId: ForeignKey<Package['id']>;
-  declare municipality: string | null; /** null to support backwards compatibility */
-  declare effectiveDate: Date;
+class Price extends Model<
+  InferAttributes<Price>,
+  InferCreationAttributes<Price>
+> {
+  declare id: CreationOptional<number>;
+  declare priceCents: number;
+  declare packageId: ForeignKey<Package["id"]>;
+  declare municipality:
+    | string
+    | null; /** null to support backwards compatibility */
 
-	declare createdAt: CreationOptional<Date>;
-	declare updatedAt: CreationOptional<Date>;
+  declare createdAt: CreationOptional<Date>;
+  declare updatedAt: CreationOptional<Date>;
 }
 
-Price.init({
-	id: {
-		type: DataTypes.INTEGER,
-		autoIncrement: true,
-		primaryKey: true,
-	},
-	priceCents: {
-		type: DataTypes.INTEGER,
-		allowNull: false,
-	},
-  municipality: {
-    type: DataTypes.STRING,
-    allowNull: true,
+Price.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      autoIncrement: true,
+      primaryKey: true,
+    },
+    priceCents: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    municipality: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    createdAt: DataTypes.DATE,
+    updatedAt: DataTypes.DATE,
   },
-  effectiveDate: {
-    type: DataTypes.DATE,
-    allowNull: false,
-    defaultValue: DataTypes.NOW,
-  },
-	createdAt: DataTypes.DATE,
-	updatedAt: DataTypes.DATE,
-}, {
-	sequelize: sequelizeConnection,
-});
+  {
+    sequelize: sequelizeConnection,
+  }
+);
 
-export {Price};
+export { Price };
