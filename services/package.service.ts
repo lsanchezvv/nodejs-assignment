@@ -1,66 +1,37 @@
 import { Package } from "../db/models/package";
-import { Price } from "../db/models/price";
-
-// type PackageWithPrices = Package & { price: }
 
 export default {
-  // Should return latest price per package for each municipality
-  // Should have support for pagination
-
   async getAll() {
-    return await Package.findAll({
-      include: [{ model: Price, as: "prices" }],
-    });
-  },
-  async updatePackagePrice(
-    packageId: number,
-    newPriceCents: number,
-    municipality?: string,
-    effectiveDate?: Date
-  ) {
     try {
-      const packagePrice = await Price.create({
-        packageId: packageId,
-        priceCents: newPriceCents,
-        municipality: municipality ?? null,
-        effectiveDate: effectiveDate ?? new Date(),
-      })
+      const packages = await Package.findAll();
 
-      return packagePrice;
+      return packages.map((pkg) => ({ id: pkg.id, name: pkg.name }));
     } catch (err: unknown) {
-      console.log('Error updating package price', err);
-      throw new Error("Error handling the transaction");
+      console.error("Error getting all packages", err);
+      throw new Error("Error getting all packages");
     }
   },
-  async getPackagePriceByMunicipality(
-    packageId: number,
-    municipality?: string
-  ) {
-    const whereClause: {
-      packageId: number;
-      municipality?: string;
-    } = {
-      packageId: packageId,
-    };
-
-    if (municipality) {
-      whereClause.municipality = municipality;
-    }
-
+  async createPackage(packageName: string) {
     try {
-      const foundPackage = await Price.findOne({
-        where: whereClause,
-        order: [["effectiveDate", "DESC"]], // get latest price
+      const sanitizedPackageName = packageName.trim().toLowerCase();
+      const existingPackage = await Package.findOne({
+        where: { name: sanitizedPackageName },
       });
 
-      if (!foundPackage) {
+      if (existingPackage) {
+        /**
+         * This could also be handled by throwing an error and
+         * catching it in the controller.
+         * For now, we'll return null to keep it simple.
+         */
         return null;
       }
 
-      return foundPackage.priceCents;
-    } catch (error) {
-      console.log('Error getting package price by municipality', error);
-      throw new Error("Error getting package price by municipality");
+      const newPackage = await Package.create({ name: sanitizedPackageName });
+      return newPackage;
+    } catch (err: unknown) {
+      console.error("Error creating package", err);
+      throw new Error("Error creating package");
     }
   },
 };
